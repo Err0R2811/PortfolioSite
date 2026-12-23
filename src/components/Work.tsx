@@ -131,7 +131,7 @@ export const Work = () => {
                   className="absolute inset-0 bg-gradient-to-r from-primary/[0.04] to-transparent pointer-events-none"
                 />
 
-                <div className="md:col-span-2 font-mono text-xs text-muted-foreground flex flex-col justify-between">
+                <div className="md:col-span-2 font-mono text-xs text-muted-foreground flex flex-col gap-6">
                   <span>{p.year}</span>
                   {p.image && (
                     <motion.div
