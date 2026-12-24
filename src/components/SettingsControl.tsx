@@ -33,7 +33,7 @@ const Toggle = ({
 );
 
 export const SettingsControl = () => {
-  const { reducedMotion, particles, setReducedMotion, setParticles } = usePrefs();
+  const { reducedMotion, particles, theme, setReducedMotion, setParticles, toggleTheme } = usePrefs();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -70,6 +70,21 @@ export const SettingsControl = () => {
               Comfort settings
             </div>
             <div className="space-y-4">
+              <div className="flex items-start justify-between gap-4">
+                <label htmlFor="pref-theme" className="cursor-pointer">
+                  <div className="text-sm font-medium">Light mode</div>
+                  <div className="text-xs text-muted-foreground mt-0.5">
+                    Switch between black &amp; neon green dark and white &amp; red light.
+                  </div>
+                </label>
+                <Toggle
+                  id="pref-theme"
+                  checked={theme === "light"}
+                  onChange={() => toggleTheme()}
+                  label="Light mode"
+                />
+              </div>
+              <div className="h-px bg-border" />
               <div className="flex items-start justify-between gap-4">
                 <label htmlFor="pref-motion" className="cursor-pointer">
                   <div className="text-sm font-medium">Reduce motion</div>

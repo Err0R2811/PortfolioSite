@@ -6,7 +6,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { PrefsProvider, usePrefs } from "@/context/PrefsContext";
 import { LoadingScreen } from "@/components/LoadingScreen";
-import SplashCursor from "@/components/SplashCursor";
+import { GlowCursor } from "@/components/GlowCursor";
 import Index from "./pages/Index.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
@@ -20,14 +20,26 @@ const MotionPrefs = ({ children }: { children: ReactNode }) => {
 };
 
 const CursorEffect = () => {
-  const { particles } = usePrefs();
+  const { particles, theme } = usePrefs();
+  const isLight = theme === "light";
   if (!particles) return null;
   return (
-    <SplashCursor
-      DENSITY_DISSIPATION={5}
-      COLOR_UPDATE_SPEED={14}
-      RAINBOW_MODE
-    />
+    <div className="fixed inset-0 z-[45] pointer-events-none" aria-hidden="true">
+      <GlowCursor
+        key={theme}
+        color={isLight ? "#ef4444" : "#39ff14"}
+        secondaryColor={isLight ? "#991b1b" : "#16a34a"}
+        intensity={isLight ? 1.15 : 1.3}
+        trailWidth={3.5}
+        linger={1.4}
+        glow={isLight ? 1.1 : 1.3}
+        hotspot={isLight ? 0.55 : 0.85}
+        clickBurst
+        theme={theme}
+        blendMode="normal"
+        enabled={particles}
+      />
+    </div>
   );
 };
 

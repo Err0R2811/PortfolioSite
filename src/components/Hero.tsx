@@ -1,47 +1,123 @@
-import { motion } from "framer-motion";
+import { useRef } from "react";
 import { ArrowDownRight } from "lucide-react";
+import { usePrefs } from "@/context/PrefsContext";
+import { gsap, useGSAP, EASE_OUT_EXPO } from "@/lib/gsap";
 import { ResumeButton } from "./ResumeButton";
 import TiltedCard from "./TiltedCard";
 import GradientText from "./GradientText";
-const ease = [0.22, 1, 0.36, 1];
 
 export const Hero = () => {
+  const { theme, reducedMotion } = usePrefs();
+  const isLight = theme === "light";
+  const heroRef = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      if (reducedMotion) return;
+
+      // Coordinated hero entrance timeline
+      const tl = gsap.timeline({ defaults: { ease: EASE_OUT_EXPO } });
+      tl.from(".hero-heading", {
+        opacity: 0,
+        y: 36,
+        duration: 1.0,
+        delay: 0.18,
+        clearProps: "transform",
+      })
+        .from(
+          ".hero-photo-wrap",
+          {
+            opacity: 0,
+            scale: 0.94,
+            y: 22,
+            duration: 0.9,
+            clearProps: "transform",
+          },
+          "-=0.65"
+        )
+        .from(
+          ".hero-bio",
+          {
+            opacity: 0,
+            y: 20,
+            duration: 0.8,
+            clearProps: "transform",
+          },
+          "-=0.68"
+        )
+        .from(
+          ".hero-cta",
+          {
+            opacity: 0,
+            y: 14,
+            stagger: 0.08,
+            duration: 0.65,
+            clearProps: "transform",
+          },
+          "-=0.55"
+        )
+        .from(
+          ".hero-coords",
+          {
+            opacity: 0,
+            y: 10,
+            duration: 0.6,
+          },
+          "-=0.35"
+        );
+
+      // Subtle scrubbed scroll-out parallax as user leaves the hero
+      gsap.to(".hero-parallax-headline", {
+        y: -48,
+        opacity: 0.35,
+        ease: "none",
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: 0.6,
+        },
+      });
+
+      gsap.to(".hero-parallax-body", {
+        y: -26,
+        ease: "none",
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: 0.8,
+        },
+      });
+    },
+    { scope: heroRef, dependencies: [reducedMotion], revertOnUpdate: true }
+  );
+
   return (
     <section
+      ref={heroRef}
       id="hero"
       aria-labelledby="hero-heading"
-      className="relative min-h-screen flex flex-col justify-center px-6 md:px-10 max-w-6xl mx-auto pt-32 pb-20"
+      className="relative min-h-[100dvh] flex flex-col justify-center px-6 md:px-10 max-w-6xl mx-auto pt-24 pb-20"
     >
-      <motion.div
-        id="hero-heading"
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.9, ease, delay: 0.2 }}
-        className="max-w-5xl"
-      >
+      <div id="hero-heading" className="hero-heading hero-parallax-headline max-w-5xl">
         <GradientText
-          colors={["#7dd3fc", "#c084fc", "#f472b6", "#7dd3fc"]}
+          colors={
+            isLight
+              ? ["#1f0505", "#dc2626", "#ef4444", "#1f0505"]
+              : ["#ffffff", "#4ade80", "#39ff14", "#ffffff"]
+          }
           animationSpeed={5}
           showBorder={false}
           className="text-4xl md:text-6xl font-semibold tracking-tight"
         >
           Building calm software for noisy problems.
         </GradientText>
-      </motion.div>
+      </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, ease, delay: 0.5 }}
-        className="mt-12 flex flex-col md:flex-row items-center gap-10 md:gap-16"
-      >
-        <div className="relative shrink-0">
-          <motion.div
-            initial={{ scale: 0.95, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.8, ease, delay: 0.6 }}
-            className="absolute -inset-4 border border-primary/20 pointer-events-none transition-colors duration-500 rounded-none"
-          />
+      <div className="hero-parallax-body mt-12 flex flex-col md:flex-row items-center gap-10 md:gap-16">
+        <div className="hero-photo-wrap relative shrink-0">
+          <div className="absolute -inset-3 border border-primary/25 rounded-2xl pointer-events-none transition-colors duration-500" />
           <TiltedCard
             imageSrc="/images/profile.jpeg"
             altText="Amit Virpara, software and AI developer based in Vadodara, India"
@@ -56,47 +132,39 @@ export const Hero = () => {
             className="w-48 h-48 md:w-64 md:h-64"
           />
         </div>
-        <p className="text-base md:text-xl text-muted-foreground leading-relaxed max-w-xl">
-          <span className="text-foreground font-semibold">Amit Virpara</span>, software & AI developer focused on data systems,
+        <p className="hero-bio text-base md:text-xl text-muted-foreground leading-relaxed max-w-xl">
+          <span className="text-foreground font-semibold">Amit Virpara</span>, software &amp; AI developer focused on data systems,
           full-stack platforms, and the boring infrastructure that makes
           intelligent products feel inevitable.
         </p>
-      </motion.div>
+      </div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, ease, delay: 0.8 }}
-        className="mt-14 flex flex-wrap items-center gap-6"
-      >
+      <div className="mt-14 flex flex-wrap items-center gap-6">
         <a
           href="#work"
-          className="group inline-flex items-center gap-2 text-sm font-mono text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background rounded"
+          className="hero-cta group inline-flex items-center gap-2 text-sm font-mono text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background rounded"
         >
           <span className="border-b border-foreground/40 group-hover:border-primary pb-1 transition-colors">
             Selected work
           </span>
           <ArrowDownRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-transform" aria-hidden />
         </a>
-        <ResumeButton />
+        <span className="hero-cta">
+          <ResumeButton />
+        </span>
         <a
           href="https://github.com/Err0R2811"
           target="_blank"
           rel="noreferrer"
-          className="text-sm font-mono text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background rounded"
+          className="hero-cta text-sm font-mono text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background rounded"
         >
           github ↗
         </a>
-      </motion.div>
+      </div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2, duration: 1 }}
-        className="absolute bottom-8 left-6 md:left-10 font-mono text-[10px] text-muted-foreground/60 tracking-widest"
-      >
+      <div className="hero-coords absolute bottom-8 left-6 md:left-10 font-mono text-[10px] text-muted-foreground/70 tracking-widest">
         VADODARA · IN · 22.31°N 73.18°E
-      </motion.div>
+      </div>
     </section>
   );
 };

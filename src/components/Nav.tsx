@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
+import { usePrefs } from "@/context/PrefsContext";
 import { ResumeButton } from "./ResumeButton";
 import { AVMonogram } from "./AVMonogram";
 import GooeyNav from "./GooeyNav";
@@ -13,6 +14,7 @@ const links = [
 ];
 
 export const Nav = () => {
+  const { theme, toggleTheme } = usePrefs();
   const [mobileOpen, setMobileOpen] = useState(false);
   const navRef = useRef<HTMLDivElement>(null);
 
@@ -67,7 +69,15 @@ export const Nav = () => {
             colors={[1, 2, 3, 1, 2, 3, 1, 4]}
           />
         </div>
-        <div className="hidden md:block">
+        <div className="hidden md:flex items-center gap-4">
+          <button
+            onClick={toggleTheme}
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            className="w-8 h-8 rounded-full border border-border bg-card/60 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            {theme === "dark" ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+          </button>
           <ResumeButton variant="ghost" />
         </div>
 
@@ -107,8 +117,23 @@ export const Nav = () => {
                   </a>
                 </li>
               ))}
-              <li className="pt-2 border-t border-border">
+              <li className="pt-2 border-t border-border flex items-center justify-between px-3 py-2">
                 <ResumeButton variant="ghost" />
+                <button
+                  onClick={toggleTheme}
+                  aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+                  className="inline-flex items-center gap-2 font-mono text-xs text-muted-foreground hover:text-primary transition-colors px-2.5 py-1.5 rounded-full border border-border"
+                >
+                  {theme === "dark" ? (
+                    <>
+                      <Sun className="w-3.5 h-3.5" /> Light
+                    </>
+                  ) : (
+                    <>
+                      <Moon className="w-3.5 h-3.5" /> Dark
+                    </>
+                  )}
+                </button>
               </li>
             </ul>
           </motion.div>

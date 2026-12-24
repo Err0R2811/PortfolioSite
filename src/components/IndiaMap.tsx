@@ -9,7 +9,8 @@ const states = indiaMap as Record<string, StateGeo>;
 const VADODARA = { x: 110, y: 353 };
 
 export const IndiaMap = () => {
-  const { reducedMotion } = usePrefs();
+  const { reducedMotion, theme } = usePrefs();
+  const isLight = theme === "light";
   const [mounted, setMounted] = useState(false);
   const animate = !reducedMotion && mounted;
 
@@ -40,8 +41,8 @@ export const IndiaMap = () => {
       >
 
         <g
-          fill="hsl(var(--muted) / 0.5)"
-          stroke="hsl(var(--foreground) / 0.45)"
+          fill={isLight ? "hsl(var(--muted) / 0.85)" : "hsl(var(--muted) / 0.5)"}
+          stroke={isLight ? "hsl(var(--foreground) / 0.32)" : "hsl(var(--foreground) / 0.45)"}
           strokeWidth={1.5}
           strokeLinejoin="round"
         >
@@ -62,8 +63,8 @@ export const IndiaMap = () => {
             {/* outer border halo */}
             <path
               d={states.gj.d}
-              fill="hsl(var(--primary) / 0.55)"
-              stroke="hsl(var(--primary) / 0.45)"
+              fill={isLight ? "hsl(var(--primary) / 0.25)" : "hsl(var(--primary) / 0.55)"}
+              stroke={isLight ? "hsl(var(--primary) / 0.45)" : "hsl(var(--primary) / 0.45)"}
               strokeWidth={4}
               strokeLinejoin="round"
             />
@@ -71,7 +72,7 @@ export const IndiaMap = () => {
             <path
               d={states.gj.d}
               fill="none"
-              stroke="hsl(var(--primary-glow))"
+              stroke={isLight ? "hsl(var(--primary))" : "hsl(var(--primary-glow))"}
               strokeWidth={2.25}
               strokeLinejoin="round"
             />
@@ -108,14 +109,14 @@ export const IndiaMap = () => {
             width={80}
             height={26}
             rx={4}
-            fill="hsl(var(--background) / 0.85)"
+            fill={isLight ? "hsl(var(--card) / 0.94)" : "hsl(var(--background) / 0.85)"}
             stroke="hsl(var(--primary) / 0.6)"
             strokeWidth={0.8}
           />
           <text
             x={31}
             y={-23}
-            fill="hsl(var(--primary-glow))"
+            fill={isLight ? "hsl(var(--primary))" : "hsl(var(--primary-glow))"}
             fontSize={9}
             fontWeight={600}
             fontFamily="JetBrains Mono, monospace"

@@ -92,7 +92,7 @@ export const CaseStudyModal = ({ project, onClose }: Props) => {
                   src={project.image}
                   alt={`${project.title} project screenshot`}
                   loading="lazy"
-                  className={`w-full h-auto max-h-[400px] object-cover object-top transition-all duration-1000 ${isAnimatingOut ? "grayscale" : "grayscale-0"}`}
+                  className="w-full h-auto max-h-[400px] object-cover object-top transition-all duration-1000"
                 />
               </div>
             )}

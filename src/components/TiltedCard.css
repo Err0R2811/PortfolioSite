@@ -39,12 +39,12 @@
   border-radius: 15px;
   will-change: transform;
   transform: translateZ(0);
-  filter: grayscale(100%);
-  transition: filter 0.7s ease;
+  filter: none;
+  transition: transform 0.7s ease;
 }
 
 .tilted-card-figure:hover .tilted-card-img {
-  filter: grayscale(0%);
+  filter: none;
 }
 
 .tilted-card-overlay {
