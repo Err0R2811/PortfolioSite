@@ -60,7 +60,7 @@ export default function TiltedCard({
   const [hovered, setHovered] = useState(false);
 
   function handlePointerMove(e: React.PointerEvent<HTMLElement>) {
-    if (e.pointerType !== "mouse" || !ref.current) return;
+    if (!ref.current) return;
 
     const rect = ref.current.getBoundingClientRect();
     const offsetX = e.clientX - rect.left - rect.width / 2;
@@ -77,8 +77,7 @@ export default function TiltedCard({
     setLastY(offsetY);
   }
 
-  function handlePointerEnter(e: React.PointerEvent<HTMLElement>) {
-    if (e.pointerType !== "mouse") return;
+  function handlePointerEnter() {
     setHovered(true);
     scale.set(Math.max(scaleOnHover, 1.09));
     liftY.set(-22);
@@ -106,6 +105,14 @@ export default function TiltedCard({
       }
       onPointerMove={handlePointerMove}
       onPointerEnter={handlePointerEnter}
+      onPointerDown={(e) => {
+        handlePointerEnter();
+        handlePointerMove(e);
+      }}
+      onPointerUp={(e) => {
+        if (e.pointerType !== "mouse") handlePointerLeave();
+      }}
+      onPointerCancel={handlePointerLeave}
       onPointerLeave={handlePointerLeave}
       onContextMenu={(e) => e.preventDefault()}
     >

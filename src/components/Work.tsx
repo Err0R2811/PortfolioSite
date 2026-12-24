@@ -381,7 +381,7 @@ export const Work = () => {
               className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-primary text-primary-foreground font-mono font-semibold text-xs tracking-wide shadow-glow hover:shadow-[0_14px_38px_-6px_hsl(var(--primary)/0.65)] hover:brightness-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               <span>
-                {showAll ? "Show less" : `More projects (${hiddenProjects.length})`}
+                {showAll ? "Show less" : "More projects"}
               </span>
               <motion.span
                 animate={{ rotate: showAll ? 180 : 0 }}
