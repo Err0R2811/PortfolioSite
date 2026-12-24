@@ -1,16 +1,14 @@
 .animated-gradient-text {
   position: relative;
-  margin: 0 auto;
   display: flex;
   max-width: fit-content;
   flex-direction: row;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   border-radius: 1.25rem;
-  font-weight: 500;
+  font-weight: 600;
   transition: box-shadow 0.5s ease-out;
   overflow: visible;
-  cursor: pointer;
 }
 
 .animated-gradient-text.with-border {
@@ -21,10 +19,7 @@
 
 .gradient-overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   border-radius: inherit;
   z-index: 0;
   pointer-events: none;
@@ -33,15 +28,13 @@
 .gradient-overlay::before {
   content: '';
   position: absolute;
-  left: 0;
-  top: 0;
   border-radius: inherit;
   width: calc(100% - 2px);
   height: calc(100% - 2px);
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  background-color: #120F17;
+  background-color: #120f17;
   z-index: -1;
 }
 
@@ -51,7 +44,35 @@
   z-index: 2;
   padding-bottom: 0.14em;
   line-height: 1.12;
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+  /* Solid high-contrast fallback if background-clip: text fails to paint */
+  color: hsl(var(--foreground));
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .text-content {
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-text-shift var(--gradient-speed, 8s) ease-in-out infinite alternate;
+  }
+}
+
+.animated-gradient-text:hover .text-content.pause-on-hover {
+  animation-play-state: paused;
+}
+
+@keyframes gradient-text-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-content {
+    animation: none !important;
+  }
 }

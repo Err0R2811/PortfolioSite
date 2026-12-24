@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, Moon, Sun, X } from "lucide-react";
+import { ScrollTrigger } from "@/lib/gsap";
 import { usePrefs } from "@/context/PrefsContext";
 import { ResumeButton } from "./ResumeButton";
 import { AVMonogram } from "./AVMonogram";
@@ -19,28 +20,50 @@ export const Nav = () => {
   const [activeIdx, setActiveIdx] = useState(0);
   const navRef = useRef<HTMLDivElement>(null);
 
+  const clickLockRef = useRef<number>(0);
+
   useEffect(() => {
-    const sections = links
-      .map((item) => document.querySelector(item.href))
-      .filter((el): el is Element => Boolean(el));
-    if (sections.length === 0) return;
+    const updateActiveFromScroll = () => {
+      if (performance.now() < clickLockRef.current) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]) {
-          const id = `#${visible[0].target.id}`;
-          const idx = links.findIndex((item) => item.href === id);
-          if (idx !== -1) setActiveIdx(idx);
+      const sections = links
+        .map((item) => document.querySelector<HTMLElement>(item.href))
+        .filter((el): el is HTMLElement => Boolean(el));
+      if (sections.length === 0) return;
+
+      // If near the very bottom of the page, highlight Contact
+      const scrollBottom = window.scrollY + window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+      if (docHeight - scrollBottom < 120) {
+        setActiveIdx(links.length - 1);
+        return;
+      }
+
+      // Probe line at 38% from the top of the viewport
+      const probeY = window.innerHeight * 0.38;
+      let nextIdx = 0;
+      for (let i = 0; i < sections.length; i++) {
+        const rect = sections[i].getBoundingClientRect();
+        if (rect.top <= probeY) {
+          nextIdx = i;
         }
-      },
-      { rootMargin: "-35% 0px -45% 0px", threshold: [0.05, 0.25, 0.5, 0.75] }
-    );
+      }
+      setActiveIdx(nextIdx);
+    };
 
-    sections.forEach((sec) => observer.observe(sec));
-    return () => observer.disconnect();
+    const st = ScrollTrigger.create({
+      start: 0,
+      end: "max",
+      onUpdate: updateActiveFromScroll,
+      onRefresh: updateActiveFromScroll,
+    });
+
+    // Run once after mount to match initial scroll position (e.g. deep hash links)
+    updateActiveFromScroll();
+
+    return () => {
+      st.kill();
+    };
   }, []);
 
   useEffect(() => {
@@ -90,6 +113,10 @@ export const Nav = () => {
             particleR={100}
             initialActiveIndex={0}
             activeIndexOverride={activeIdx}
+            onItemClick={(idx) => {
+              clickLockRef.current = performance.now() + 850;
+              setActiveIdx(idx);
+            }}
             animationTime={600}
             timeVariance={300}
             colors={[1, 2, 3, 1, 2, 3, 1, 4]}

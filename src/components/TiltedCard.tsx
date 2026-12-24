@@ -49,8 +49,6 @@ export default function TiltedCard({
   const rotateY = useSpring(0, springValues);
   const scale = useSpring(1, springValues);
   const liftY = useSpring(0, { damping: 20, stiffness: 240, mass: 0.85 });
-  const shadowScale = useSpring(0.86, { damping: 22, stiffness: 220, mass: 0.9 });
-  const shadowOpacity = useSpring(0.28, { damping: 22, stiffness: 220, mass: 0.9 });
   const opacity = useSpring(0, springValues);
   const rotateFigcaption = useSpring(0, {
     stiffness: 350,
@@ -61,8 +59,8 @@ export default function TiltedCard({
   const [lastY, setLastY] = useState(0);
   const [hovered, setHovered] = useState(false);
 
-  function handleMouse(e: React.MouseEvent<HTMLElement>) {
-    if (!ref.current) return;
+  function handlePointerMove(e: React.PointerEvent<HTMLElement>) {
+    if (e.pointerType !== "mouse" || !ref.current) return;
 
     const rect = ref.current.getBoundingClientRect();
     const offsetX = e.clientX - rect.left - rect.width / 2;
@@ -79,22 +77,19 @@ export default function TiltedCard({
     setLastY(offsetY);
   }
 
-  function handleMouseEnter() {
+  function handlePointerEnter(e: React.PointerEvent<HTMLElement>) {
+    if (e.pointerType !== "mouse") return;
     setHovered(true);
     scale.set(Math.max(scaleOnHover, 1.09));
     liftY.set(-22);
-    shadowScale.set(1.06);
-    shadowOpacity.set(0.62);
     opacity.set(1);
   }
 
-  function handleMouseLeave() {
+  function handlePointerLeave() {
     setHovered(false);
     opacity.set(0);
     scale.set(1);
     liftY.set(0);
-    shadowScale.set(0.86);
-    shadowOpacity.set(0.28);
     rotateX.set(0);
     rotateY.set(0);
     rotateFigcaption.set(0);
@@ -109,9 +104,9 @@ export default function TiltedCard({
           ? { height: containerHeight, width: containerWidth }
           : undefined
       }
-      onMouseMove={handleMouse}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      onPointerMove={handlePointerMove}
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
       onContextMenu={(e) => e.preventDefault()}
     >
       {showMobileWarning && (
@@ -120,18 +115,7 @@ export default function TiltedCard({
         </div>
       )}
 
-      {/* Ground contact shadow that widens and softens as the portrait lifts off the page */}
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-3 left-1/2 -translate-x-1/2 w-[78%] h-7 rounded-full blur-xl -z-10"
-        style={{
-          scaleX: shadowScale,
-          opacity: shadowOpacity,
-          background:
-            "radial-gradient(ellipse at center, hsl(var(--primary) / 0.55) 0%, rgba(0, 0, 0, 0.55) 55%, transparent 78%)",
-        }}
-      />
-
+      {/* Single unified disc: bezel border, glow shadow, image, and shield ALL lift together */}
       <motion.div
         className="tilted-card-inner bezel-shell rounded-full w-full h-full transition-[box-shadow,border-color] duration-300"
         style={{
@@ -139,9 +123,9 @@ export default function TiltedCard({
           rotateY,
           scale,
           y: liftY,
-          borderColor: hovered ? "hsl(var(--primary) / 0.72)" : undefined,
+          borderColor: hovered ? "hsl(var(--primary) / 0.8)" : undefined,
           boxShadow: hovered
-            ? "0 36px 70px -12px rgba(0, 0, 0, 0.62), 0 14px 32px -10px hsl(var(--primary) / 0.45), 0 0 0 1px hsl(var(--primary) / 0.35)"
+            ? "0 38px 72px -12px rgba(0, 0, 0, 0.62), 0 16px 36px -10px hsl(var(--primary) / 0.45), 0 0 0 1px hsl(var(--primary) / 0.35)"
             : undefined,
         }}
       >

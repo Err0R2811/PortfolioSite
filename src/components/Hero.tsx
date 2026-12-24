@@ -15,44 +15,40 @@ export const Hero = () => {
     () => {
       if (reducedMotion) return;
 
-      // Coordinated hero entrance timeline
+      // Coordinated hero entrance timeline (keep headline at full opacity so
+      // mobile WebKit/Chrome never drops the background-clip: text paint layer)
       const tl = gsap.timeline({ defaults: { ease: EASE_OUT_EXPO } });
       tl.from(".hero-heading", {
-        opacity: 0,
-        y: 36,
-        duration: 1.0,
-        delay: 0.18,
-        clearProps: "opacity,transform",
+        y: 24,
+        duration: 0.85,
+        clearProps: "transform",
       })
         .from(
           ".hero-photo-wrap",
           {
-            opacity: 0,
             scale: 0.94,
-            y: 22,
-            duration: 0.9,
-            clearProps: "opacity,transform",
+            y: 18,
+            duration: 0.8,
+            clearProps: "transform",
           },
           "-=0.65"
         )
         .from(
           ".hero-bio",
           {
-            opacity: 0,
-            y: 20,
-            duration: 0.8,
-            clearProps: "opacity,transform",
+            y: 18,
+            duration: 0.75,
+            clearProps: "transform",
           },
-          "-=0.68"
+          "-=0.65"
         )
         .from(
           ".hero-cta",
           {
-            opacity: 0,
-            y: 14,
-            stagger: 0.08,
-            duration: 0.65,
-            clearProps: "opacity,transform",
+            y: 12,
+            stagger: 0.07,
+            duration: 0.6,
+            clearProps: "transform",
           },
           "-=0.55"
         )
@@ -60,8 +56,8 @@ export const Hero = () => {
           ".hero-coords",
           {
             opacity: 0,
-            y: 10,
-            duration: 0.6,
+            y: 8,
+            duration: 0.55,
             clearProps: "opacity,transform",
           },
           "-=0.35"
@@ -104,7 +100,7 @@ export const Hero = () => {
       ref={heroRef}
       id="hero"
       aria-labelledby="hero-heading"
-      className="relative min-h-[100dvh] flex flex-col justify-center px-6 md:px-10 max-w-6xl mx-auto pt-24 pb-20"
+      className="relative min-h-[100dvh] flex flex-col justify-center px-6 md:px-10 max-w-6xl mx-auto pt-20 pb-16 md:pt-24 md:pb-20"
     >
       <div className="hero-parallax-headline max-w-5xl">
         <div id="hero-heading" className="hero-heading">
@@ -123,8 +119,8 @@ export const Hero = () => {
         </div>
       </div>
 
-      <div className="hero-parallax-body mt-10 md:mt-12 flex flex-col md:flex-row items-center gap-8 md:gap-16">
-        <div className="hero-photo-wrap relative shrink-0 w-48 h-48 sm:w-52 sm:h-52 md:w-[236px] md:h-[236px] aspect-square">
+      <div className="hero-parallax-body mt-8 md:mt-12 flex flex-col md:flex-row items-center gap-7 md:gap-16">
+        <div className="hero-photo-wrap relative shrink-0 w-44 h-44 sm:w-52 sm:h-52 md:w-[236px] md:h-[236px] aspect-square">
           <TiltedCard
             imageSrc="/images/profile.jpeg"
             altText="Amit Virpara, software and AI developer based in Vadodara, India"
@@ -142,7 +138,7 @@ export const Hero = () => {
         </p>
       </div>
 
-      <div className="mt-14 flex flex-wrap items-center gap-6">
+      <div className="mt-9 md:mt-14 flex flex-wrap items-center gap-5 md:gap-6">
         <a
           href="#work"
           className="hero-cta group inline-flex items-center gap-2 text-sm font-mono text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background rounded"

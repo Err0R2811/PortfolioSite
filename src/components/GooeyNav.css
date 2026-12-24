@@ -63,7 +63,7 @@
 
 .gooey-nav-container nav ul li a {
   display: inline-block;
-  padding: 0.6em 1em;
+  padding: 0.45em 1.05em;
 }
 
 .gooey-nav-container nav ul li:focus-within:has(:focus-visible) {
@@ -74,7 +74,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: 10px;
+  border-radius: 100vw;
   background: white;
   opacity: 0;
   transform: scale(0);
@@ -103,6 +103,11 @@
   display: grid;
   place-items: center;
   z-index: 1;
+  transition:
+    left 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .gooey-nav-container .effect.text {

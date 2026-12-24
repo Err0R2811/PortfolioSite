@@ -16,6 +16,7 @@ interface GooeyNavProps {
   colors?: number[];
   initialActiveIndex?: number;
   activeIndexOverride?: number;
+  onItemClick?: (index: number) => void;
 }
 
 const GooeyNav = ({
@@ -27,28 +28,15 @@ const GooeyNav = ({
   timeVariance = 300,
   colors = [1, 2, 3, 1, 2, 3, 1, 4],
   initialActiveIndex = 0,
-  activeIndexOverride
+  activeIndexOverride,
+  onItemClick
 }: GooeyNavProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLUListElement>(null);
   const filterRef = useRef<HTMLSpanElement>(null);
   const textRef = useRef<HTMLSpanElement>(null);
-  const [activeIndex, setActiveIndex] = useState(activeIndexOverride ?? initialActiveIndex);
-
-  useEffect(() => {
-    if (typeof activeIndexOverride === 'number' && activeIndexOverride !== activeIndex) {
-      setActiveIndex(activeIndexOverride);
-      const liEl = navRef.current?.querySelectorAll('li')[activeIndexOverride] as HTMLElement | undefined;
-      if (liEl) {
-        updateEffectPosition(liEl);
-        if (textRef.current) {
-          textRef.current.classList.remove('active');
-          void textRef.current.offsetWidth;
-          textRef.current.classList.add('active');
-        }
-      }
-    }
-  }, [activeIndexOverride]);
+  const [internalIndex, setInternalIndex] = useState(initialActiveIndex);
+  const activeIndex = typeof activeIndexOverride === 'number' ? activeIndexOverride : internalIndex;
 
   const noise = (n = 1) => n / 2 - Math.random() * n;
 
@@ -130,9 +118,14 @@ const GooeyNav = ({
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, index: number) => {
     const liEl = e.currentTarget.parentElement;
-    if (!liEl || activeIndex === index) return;
+    if (!liEl) return;
 
-    setActiveIndex(index);
+    onItemClick?.(index);
+    if (activeIndex === index) return;
+
+    if (typeof activeIndexOverride !== 'number') {
+      setInternalIndex(index);
+    }
     updateEffectPosition(liEl);
 
     if (filterRef.current) {
@@ -164,14 +157,18 @@ const GooeyNav = ({
 
   useEffect(() => {
     if (!navRef.current || !containerRef.current) return;
-    const activeLi = navRef.current.querySelectorAll('li')[activeIndex];
+    const activeLi = navRef.current.querySelectorAll('li')[activeIndex] as HTMLElement | undefined;
     if (activeLi) {
       updateEffectPosition(activeLi);
-      textRef.current?.classList.add('active');
+      if (textRef.current) {
+        textRef.current.classList.remove('active');
+        void textRef.current.offsetWidth;
+        textRef.current.classList.add('active');
+      }
     }
 
     const resizeObserver = new ResizeObserver(() => {
-      const currentActiveLi = navRef.current?.querySelectorAll('li')[activeIndex];
+      const currentActiveLi = navRef.current?.querySelectorAll('li')[activeIndex] as HTMLElement | undefined;
       if (currentActiveLi) {
         updateEffectPosition(currentActiveLi);
       }
