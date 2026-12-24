@@ -114,36 +114,35 @@ export default function TiltedCard({
       )}
 
       <motion.div
-        className="tilted-card-inner rounded-full transition-shadow duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        className="tilted-card-inner bezel-shell rounded-full transition-shadow duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
         style={{
-          width: imageWidth,
-          height: imageHeight,
           rotateX,
           rotateY,
           scale,
           y: liftY,
           boxShadow: hovered
-            ? "0 40px 84px -14px rgba(0, 0, 0, 0.65), 0 0 48px -4px hsl(var(--primary) / 0.45)"
-            : "0 6px 18px -8px rgba(0, 0, 0, 0.25)",
+            ? "0 40px 84px -14px rgba(0, 0, 0, 0.55), 0 0 48px -4px hsl(var(--primary) / 0.45)"
+            : undefined,
         }}
       >
-        <motion.img
-          src={imageSrc}
-          alt={altText}
-          draggable={false}
-          onContextMenu={(e) => e.preventDefault()}
-          className="tilted-card-img border border-border/80"
-          style={{
-            width: imageWidth,
-            height: imageHeight,
-          }}
-        />
         <div
-          className="tilted-card-shield"
-          aria-hidden="true"
-          onContextMenu={(e) => e.preventDefault()}
-          onDragStart={(e) => e.preventDefault()}
-        />
+          className="relative rounded-full overflow-hidden"
+          style={{ width: imageWidth, height: imageHeight }}
+        >
+          <motion.img
+            src={imageSrc}
+            alt={altText}
+            draggable={false}
+            onContextMenu={(e) => e.preventDefault()}
+            className="tilted-card-img w-full h-full border border-border/80"
+          />
+          <div
+            className="tilted-card-shield"
+            aria-hidden="true"
+            onContextMenu={(e) => e.preventDefault()}
+            onDragStart={(e) => e.preventDefault()}
+          />
+        </div>
 
         {displayOverlayContent && overlayContent && (
           <motion.div className="tilted-card-overlay">{overlayContent}</motion.div>

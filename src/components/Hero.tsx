@@ -22,7 +22,7 @@ export const Hero = () => {
         y: 36,
         duration: 1.0,
         delay: 0.18,
-        clearProps: "transform",
+        clearProps: "opacity,transform",
       })
         .from(
           ".hero-photo-wrap",
@@ -31,7 +31,7 @@ export const Hero = () => {
             scale: 0.94,
             y: 22,
             duration: 0.9,
-            clearProps: "transform",
+            clearProps: "opacity,transform",
           },
           "-=0.65"
         )
@@ -41,7 +41,7 @@ export const Hero = () => {
             opacity: 0,
             y: 20,
             duration: 0.8,
-            clearProps: "transform",
+            clearProps: "opacity,transform",
           },
           "-=0.68"
         )
@@ -52,7 +52,7 @@ export const Hero = () => {
             y: 14,
             stagger: 0.08,
             duration: 0.65,
-            clearProps: "transform",
+            clearProps: "opacity,transform",
           },
           "-=0.55"
         )
@@ -62,33 +62,39 @@ export const Hero = () => {
             opacity: 0,
             y: 10,
             duration: 0.6,
+            clearProps: "opacity,transform",
           },
           "-=0.35"
         );
 
-      // Subtle scrubbed scroll-out parallax as user leaves the hero
-      gsap.to(".hero-parallax-headline", {
-        y: -48,
-        opacity: 0.35,
-        ease: "none",
-        scrollTrigger: {
-          trigger: heroRef.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: 0.6,
-        },
+      // Keep scrubbed parallax on separate outer wrappers (desktop only) so mobile
+      // headline opacity is never stuck or hidden while scrolling past the hero
+      const mm = gsap.matchMedia();
+      mm.add("(min-width: 768px)", () => {
+        gsap.to(".hero-parallax-headline", {
+          y: -36,
+          ease: "none",
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.6,
+          },
+        });
+
+        gsap.to(".hero-parallax-body", {
+          y: -22,
+          ease: "none",
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.8,
+          },
+        });
       });
 
-      gsap.to(".hero-parallax-body", {
-        y: -26,
-        ease: "none",
-        scrollTrigger: {
-          trigger: heroRef.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: 0.8,
-        },
-      });
+      return () => mm.revert();
     },
     { scope: heroRef, dependencies: [reducedMotion], revertOnUpdate: true }
   );
@@ -100,38 +106,38 @@ export const Hero = () => {
       aria-labelledby="hero-heading"
       className="relative min-h-[100dvh] flex flex-col justify-center px-6 md:px-10 max-w-6xl mx-auto pt-24 pb-20"
     >
-      <div id="hero-heading" className="hero-heading hero-parallax-headline max-w-5xl">
-        <GradientText
-          colors={
-            isLight
-              ? ["#1f0505", "#dc2626", "#ef4444", "#1f0505"]
-              : ["#ffffff", "#4ade80", "#39ff14", "#ffffff"]
-          }
-          animationSpeed={5}
-          showBorder={false}
-          className="text-4xl md:text-6xl font-semibold tracking-tight"
-        >
-          Building calm software for noisy problems.
-        </GradientText>
+      <div className="hero-parallax-headline max-w-5xl">
+        <div id="hero-heading" className="hero-heading">
+          <GradientText
+            colors={
+              isLight
+                ? ["#1f0505", "#dc2626", "#ef4444", "#1f0505"]
+                : ["#ffffff", "#4ade80", "#39ff14", "#ffffff"]
+            }
+            animationSpeed={5}
+            showBorder={false}
+            className="text-4xl md:text-6xl font-semibold tracking-tight"
+          >
+            Building calm software for noisy problems.
+          </GradientText>
+        </div>
       </div>
 
       <div className="hero-parallax-body mt-12 flex flex-col md:flex-row items-center gap-10 md:gap-16">
         <div className="hero-photo-wrap relative shrink-0">
-          <div className="bezel-shell">
-            <TiltedCard
-              imageSrc="/images/profile.jpeg"
-              altText="Amit Virpara, software and AI developer based in Vadodara, India"
-              containerHeight="224px"
-              containerWidth="224px"
-              imageHeight="224px"
-              imageWidth="224px"
-              scaleOnHover={1.04}
-              rotateAmplitude={11}
-              showMobileWarning={false}
-              showTooltip={false}
-              className="w-56 h-56"
-            />
-          </div>
+          <TiltedCard
+            imageSrc="/images/profile.jpeg"
+            altText="Amit Virpara, software and AI developer based in Vadodara, India"
+            containerHeight="236px"
+            containerWidth="236px"
+            imageHeight="224px"
+            imageWidth="224px"
+            scaleOnHover={1.04}
+            rotateAmplitude={11}
+            showMobileWarning={false}
+            showTooltip={false}
+            className="w-[236px] h-[236px]"
+          />
         </div>
         <p className="hero-bio text-base md:text-xl text-muted-foreground leading-relaxed max-w-xl">
           <span className="text-foreground font-semibold">Amit Virpara</span>, software &amp; AI developer focused on data systems,
