@@ -29,10 +29,10 @@ export default function TiltedCard({
   imageSrc,
   altText = "Tilted card image",
   captionText = "",
-  containerHeight = "224px",
-  containerWidth = "224px",
-  imageHeight = "224px",
-  imageWidth = "224px",
+  containerHeight,
+  containerWidth,
+  imageHeight,
+  imageWidth,
   scaleOnHover = 1.05,
   rotateAmplitude = 12,
   showMobileWarning = false,
@@ -104,10 +104,11 @@ export default function TiltedCard({
     <figure
       ref={ref}
       className={`tilted-card-figure ${hovered ? "z-20" : "z-10"} ${className}`}
-      style={{
-        height: containerHeight,
-        width: containerWidth,
-      }}
+      style={
+        containerHeight || containerWidth
+          ? { height: containerHeight, width: containerWidth }
+          : undefined
+      }
       onMouseMove={handleMouse}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
@@ -132,7 +133,7 @@ export default function TiltedCard({
       />
 
       <motion.div
-        className="tilted-card-inner bezel-shell rounded-full transition-[box-shadow,border-color] duration-300"
+        className="tilted-card-inner bezel-shell rounded-full w-full h-full transition-[box-shadow,border-color] duration-300"
         style={{
           rotateX,
           rotateY,
@@ -145,15 +146,20 @@ export default function TiltedCard({
         }}
       >
         <div
-          className="relative rounded-full overflow-hidden"
-          style={{ width: imageWidth, height: imageHeight }}
+          className="relative rounded-full overflow-hidden w-full h-full aspect-square"
+          style={
+            imageWidth || imageHeight
+              ? { width: imageWidth, height: imageHeight }
+              : undefined
+          }
         >
-          <motion.img
+          <img
             src={imageSrc}
             alt={altText}
             draggable={false}
+            decoding="async"
             onContextMenu={(e) => e.preventDefault()}
-            className="tilted-card-img w-full h-full border border-border/80"
+            className="tilted-card-img border border-border/80"
           />
           <div
             className="tilted-card-shield"

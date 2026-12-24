@@ -48,9 +48,9 @@ const ProjectCard = ({
     whileHover="hover"
     onClick={() => onSelect(p)}
     aria-label={`Open ${p.title} details`}
-    className="dialog-card w-full text-left grid md:grid-cols-12 gap-6 p-5 md:p-8 relative cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+    className="dialog-card w-full text-left grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-6 p-5 md:p-8 relative cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
   >
-    <div className="md:col-span-2 font-mono text-xs text-muted-foreground flex flex-col gap-4 md:gap-5">
+    <div className="min-w-0 w-full md:col-span-2 font-mono text-xs text-muted-foreground flex flex-col gap-3 md:gap-5">
       <span className="inline-flex items-center gap-2 text-primary/90 font-medium">
         {p.year}
       </span>
@@ -58,19 +58,19 @@ const ProjectCard = ({
         <motion.div
           variants={{ hover: { scale: 1.03, opacity: 1 } }}
           initial={{ opacity: 0.96, scale: 1 }}
-          className="w-full aspect-[16/10] md:aspect-square border border-border overflow-hidden bg-muted/20 rounded-xl shadow-sm"
+          className="relative block w-full aspect-[16/9] min-h-[168px] md:min-h-0 md:aspect-square border border-border overflow-hidden bg-muted/20 rounded-xl shadow-sm"
         >
           <img
             src={p.image}
             alt={`${p.title} project thumbnail`}
-            loading="lazy"
-            className={`w-full h-full object-cover object-top transition-transform duration-700 ${isActive ? "scale-[1.03]" : ""}`}
+            decoding="async"
+            className={`block w-full h-full object-cover object-top transition-transform duration-700 ${isActive ? "scale-[1.03]" : ""}`}
           />
         </motion.div>
       )}
     </div>
 
-    <div className="md:col-span-7 relative">
+    <div className="min-w-0 md:col-span-7 relative">
       <h3 className="text-2xl md:text-4xl font-semibold tracking-tight flex items-center gap-3 text-foreground group-hover:text-primary transition-colors duration-300">
         {p.title}
         <motion.span
@@ -378,7 +378,7 @@ export const Work = () => {
               aria-controls="more-projects-list"
               whileHover={reducedMotion ? undefined : { scale: 1.03, y: -1 }}
               whileTap={reducedMotion ? undefined : { scale: 0.97 }}
-              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#dc2626] hover:bg-[#b91c1c] text-white font-mono font-semibold text-xs tracking-wide shadow-[0_10px_30px_-8px_rgba(220,38,38,0.6)] hover:shadow-[0_14px_38px_-6px_rgba(220,38,38,0.75)] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#dc2626] focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-primary text-primary-foreground font-mono font-semibold text-xs tracking-wide shadow-glow hover:shadow-[0_14px_38px_-6px_hsl(var(--primary)/0.65)] hover:brightness-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               <span>
                 {showAll ? "Show less" : `More projects (${hiddenProjects.length})`}

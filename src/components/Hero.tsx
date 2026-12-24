@@ -123,20 +123,16 @@ export const Hero = () => {
         </div>
       </div>
 
-      <div className="hero-parallax-body mt-12 flex flex-col md:flex-row items-center gap-10 md:gap-16">
-        <div className="hero-photo-wrap relative shrink-0">
+      <div className="hero-parallax-body mt-10 md:mt-12 flex flex-col md:flex-row items-center gap-8 md:gap-16">
+        <div className="hero-photo-wrap relative shrink-0 w-48 h-48 sm:w-52 sm:h-52 md:w-[236px] md:h-[236px] aspect-square">
           <TiltedCard
             imageSrc="/images/profile.jpeg"
             altText="Amit Virpara, software and AI developer based in Vadodara, India"
-            containerHeight="236px"
-            containerWidth="236px"
-            imageHeight="224px"
-            imageWidth="224px"
             scaleOnHover={1.04}
             rotateAmplitude={11}
             showMobileWarning={false}
             showTooltip={false}
-            className="w-[236px] h-[236px]"
+            className="w-full h-full"
           />
         </div>
         <p className="hero-bio text-base md:text-xl text-muted-foreground leading-relaxed max-w-xl">
