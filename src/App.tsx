@@ -27,13 +27,13 @@ const CursorEffect = () => {
     <div className="fixed inset-0 z-[45] pointer-events-none" aria-hidden="true">
       <GlowCursor
         key={theme}
-        color={isLight ? "#ef4444" : "#39ff14"}
-        secondaryColor={isLight ? "#991b1b" : "#16a34a"}
-        intensity={isLight ? 1.15 : 1.3}
+        color={isLight ? "#e60012" : "#39ff14"}
+        secondaryColor={isLight ? "#99000d" : "#16a34a"}
+        intensity={isLight ? 1.35 : 1.3}
         trailWidth={3.5}
         linger={1.4}
-        glow={isLight ? 1.1 : 1.3}
-        hotspot={isLight ? 0.55 : 0.85}
+        glow={isLight ? 1.3 : 1.3}
+        hotspot={isLight ? 0.7 : 0.85}
         clickBurst
         theme={theme}
         blendMode="normal"

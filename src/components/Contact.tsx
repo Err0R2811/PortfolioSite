@@ -37,7 +37,7 @@ export const Contact = () => {
   const { theme, reducedMotion } = usePrefs();
   const isLight = theme === "light";
   const glowColors = isLight
-    ? ["#ef4444", "#fb7185", "#dc2626"]
+    ? ["#ef0f0f", "#d60012", "#99000d"]
     : ["#39ff14", "#4ade80", "#16a34a"];
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -128,7 +128,7 @@ export const Contact = () => {
       <div className="ct-map-card">
         <BorderGlow
           edgeSensitivity={30}
-          glowColor={isLight ? "0 84% 55%" : "118 100% 50%"}
+          glowColor={isLight ? "0 92% 42%" : "118 100% 50%"}
           backgroundColor={isLight ? "hsl(var(--card))" : "hsl(var(--background))"}
           borderRadius={16}
           glowRadius={30}

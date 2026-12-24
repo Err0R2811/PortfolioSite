@@ -234,8 +234,8 @@ export const AmbientBackdrop: React.FC<AmbientBackdropProps> = ({
     });
 
     const bgHex = isLight ? "#ffffff" : "#050505";
-    const accent = isLight ? [220, 38, 38] : [57, 255, 20];
-    const accentSoft = isLight ? [239, 68, 68] : [22, 163, 74];
+    const accent = isLight ? [214, 0, 18] : [57, 255, 20];
+    const accentSoft = isLight ? [235, 20, 36] : [22, 163, 74];
 
     let raf = 0;
     let disposed = false;
@@ -251,13 +251,13 @@ export const AmbientBackdrop: React.FC<AmbientBackdropProps> = ({
 
       // Soft ambient corner wash for depth
       const g1 = ctx.createRadialGradient(w * 0.85, h * 0.15, 0, w * 0.85, h * 0.15, Math.max(w, h) * 0.52);
-      g1.addColorStop(0, `rgba(${accent[0]}, ${accent[1]}, ${accent[2]}, ${isLight ? 0.085 : 0.075})`);
+      g1.addColorStop(0, `rgba(${accent[0]}, ${accent[1]}, ${accent[2]}, ${isLight ? 0.12 : 0.075})`);
       g1.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = g1;
       ctx.fillRect(0, 0, w, h);
 
       const g2 = ctx.createRadialGradient(w * 0.14, h * 0.86, 0, w * 0.14, h * 0.86, Math.max(w, h) * 0.48);
-      g2.addColorStop(0, `rgba(${accentSoft[0]}, ${accentSoft[1]}, ${accentSoft[2]}, ${isLight ? 0.07 : 0.065})`);
+      g2.addColorStop(0, `rgba(${accentSoft[0]}, ${accentSoft[1]}, ${accentSoft[2]}, ${isLight ? 0.1 : 0.065})`);
       g2.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = g2;
       ctx.fillRect(0, 0, w, h);
@@ -330,12 +330,12 @@ export const AmbientBackdrop: React.FC<AmbientBackdropProps> = ({
           const md = mouse.active ? Math.hypot(midX - mouse.x, midY - mouse.y) : 9999;
           const lit = Math.max(0, 1 - md / (repelR * 1.45));
 
-          const alpha = prox * ((isLight ? 0.34 : 0.19) + lit * (isLight ? 0.58 : 0.56));
+          const alpha = prox * ((isLight ? 0.44 : 0.19) + lit * (isLight ? 0.52 : 0.56));
           ctx.strokeStyle =
             lit > 0.12
               ? `rgba(${accent[0]}, ${accent[1]}, ${accent[2]}, ${alpha})`
               : `rgba(${accentSoft[0]}, ${accentSoft[1]}, ${accentSoft[2]}, ${alpha})`;
-          ctx.lineWidth = (isLight ? 1.15 : 0.7) + lit * (isLight ? 1.15 : 0.85);
+          ctx.lineWidth = (isLight ? 1.35 : 0.7) + lit * (isLight ? 1.25 : 0.85);
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
@@ -347,8 +347,8 @@ export const AmbientBackdrop: React.FC<AmbientBackdropProps> = ({
       for (const n of nodes) {
         const md = mouse.active ? Math.hypot(n.x - mouse.x, n.y - mouse.y) : 9999;
         const lit = Math.max(0, 1 - md / (repelR * 1.35));
-        const rad = n.r + (isLight ? 0.65 : 0) + lit * 1.45;
-        ctx.fillStyle = `rgba(${accent[0]}, ${accent[1]}, ${accent[2]}, ${(isLight ? 0.68 : 0.46) + lit * 0.48})`;
+        const rad = n.r + (isLight ? 0.95 : 0) + lit * 1.55;
+        ctx.fillStyle = `rgba(${accent[0]}, ${accent[1]}, ${accent[2]}, ${(isLight ? 0.82 : 0.46) + lit * 0.48})`;
         ctx.beginPath();
         ctx.arc(n.x, n.y, rad, 0, Math.PI * 2);
         ctx.fill();

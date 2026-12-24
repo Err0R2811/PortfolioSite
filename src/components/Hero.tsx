@@ -111,7 +111,7 @@ export const Hero = () => {
           <GradientText
             colors={
               isLight
-                ? ["#1f0505", "#dc2626", "#ef4444", "#1f0505"]
+                ? ["#200303", "#b91c1c", "#ef0f0f", "#200303"]
                 : ["#ffffff", "#4ade80", "#39ff14", "#ffffff"]
             }
             animationSpeed={5}

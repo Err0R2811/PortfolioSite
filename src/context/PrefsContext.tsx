@@ -28,9 +28,9 @@ export const PrefsProvider = ({ children }: { children: ReactNode }) => {
         const p = JSON.parse(raw);
         if (p.theme === "light" || p.theme === "dark") return p.theme;
       }
-      return "dark";
+      return "light";
     } catch {
-      return "dark";
+      return "light";
     }
   });
 
@@ -60,7 +60,7 @@ export const PrefsProvider = ({ children }: { children: ReactNode }) => {
     const favicon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
     if (favicon) {
       const bg = theme === "light" ? "#ffffff" : "#050505";
-      const fg = theme === "light" ? "#dc2626" : "#39ff14";
+      const fg = theme === "light" ? "#d60012" : "#39ff14";
       const core = theme === "light" ? "#111113" : "#0d0d0f";
       const vPath = "M11 22H35V25.2C29.8 25.8 28.6 27.6 31.2 33.4L50 72.5L69.8 33.2C72.4 27.6 71.2 25.8 66 25.2V22H89V25.2C83.4 25.8 81 27.6 78.2 33.8L51.4 90H48.6L21.8 33.8C19 27.6 16.6 25.8 11 25.2Z";
       const aPath = "M48.2 10H51.8L78.5 68.5C80.8 73.2 83.8 74.6 89 75V78H65V75C70.2 74.6 71.6 73 69.6 68.2L64.4 56H35.6L30.4 68.2C28.4 73 29.8 74.6 35 75V78H11V75C16.2 74.6 19.2 73.2 21.5 68.5ZM50 23.5L37.8 51H62.2Z";
