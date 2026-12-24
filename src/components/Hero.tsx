@@ -117,20 +117,21 @@ export const Hero = () => {
 
       <div className="hero-parallax-body mt-12 flex flex-col md:flex-row items-center gap-10 md:gap-16">
         <div className="hero-photo-wrap relative shrink-0">
-          <div className="absolute -inset-3 border border-primary/25 rounded-2xl pointer-events-none transition-colors duration-500" />
-          <TiltedCard
-            imageSrc="/images/profile.jpeg"
-            altText="Amit Virpara, software and AI developer based in Vadodara, India"
-            containerHeight="192px"
-            containerWidth="192px"
-            imageHeight="192px"
-            imageWidth="192px"
-            scaleOnHover={1.05}
-            rotateAmplitude={12}
-            showMobileWarning={false}
-            showTooltip={false}
-            className="w-48 h-48 md:w-64 md:h-64"
-          />
+          <div className="bezel-shell">
+            <TiltedCard
+              imageSrc="/images/profile.jpeg"
+              altText="Amit Virpara, software and AI developer based in Vadodara, India"
+              containerHeight="224px"
+              containerWidth="224px"
+              imageHeight="224px"
+              imageWidth="224px"
+              scaleOnHover={1.04}
+              rotateAmplitude={11}
+              showMobileWarning={false}
+              showTooltip={false}
+              className="w-56 h-56"
+            />
+          </div>
         </div>
         <p className="hero-bio text-base md:text-xl text-muted-foreground leading-relaxed max-w-xl">
           <span className="text-foreground font-semibold">Amit Virpara</span>, software &amp; AI developer focused on data systems,
