@@ -15,6 +15,7 @@ interface GooeyNavProps {
   timeVariance?: number;
   colors?: number[];
   initialActiveIndex?: number;
+  activeIndexOverride?: number;
 }
 
 const GooeyNav = ({
@@ -25,13 +26,29 @@ const GooeyNav = ({
   particleR = 100,
   timeVariance = 300,
   colors = [1, 2, 3, 1, 2, 3, 1, 4],
-  initialActiveIndex = 0
+  initialActiveIndex = 0,
+  activeIndexOverride
 }: GooeyNavProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLUListElement>(null);
   const filterRef = useRef<HTMLSpanElement>(null);
   const textRef = useRef<HTMLSpanElement>(null);
-  const [activeIndex, setActiveIndex] = useState(initialActiveIndex);
+  const [activeIndex, setActiveIndex] = useState(activeIndexOverride ?? initialActiveIndex);
+
+  useEffect(() => {
+    if (typeof activeIndexOverride === 'number' && activeIndexOverride !== activeIndex) {
+      setActiveIndex(activeIndexOverride);
+      const liEl = navRef.current?.querySelectorAll('li')[activeIndexOverride] as HTMLElement | undefined;
+      if (liEl) {
+        updateEffectPosition(liEl);
+        if (textRef.current) {
+          textRef.current.classList.remove('active');
+          void textRef.current.offsetWidth;
+          textRef.current.classList.add('active');
+        }
+      }
+    }
+  }, [activeIndexOverride]);
 
   const noise = (n = 1) => n / 2 - Math.random() * n;
 

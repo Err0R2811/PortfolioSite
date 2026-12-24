@@ -16,7 +16,32 @@ const links = [
 export const Nav = () => {
   const { theme, toggleTheme } = usePrefs();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeIdx, setActiveIdx] = useState(0);
   const navRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const sections = links
+      .map((item) => document.querySelector(item.href))
+      .filter((el): el is Element => Boolean(el));
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]) {
+          const id = `#${visible[0].target.id}`;
+          const idx = links.findIndex((item) => item.href === id);
+          if (idx !== -1) setActiveIdx(idx);
+        }
+      },
+      { rootMargin: "-35% 0px -45% 0px", threshold: [0.05, 0.25, 0.5, 0.75] }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -64,6 +89,7 @@ export const Nav = () => {
             particleDistances={[90, 10]}
             particleR={100}
             initialActiveIndex={0}
+            activeIndexOverride={activeIdx}
             animationTime={600}
             timeVariance={300}
             colors={[1, 2, 3, 1, 2, 3, 1, 4]}
