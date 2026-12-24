@@ -55,7 +55,7 @@ export const CaseStudyModal = ({ project, onClose }: Props) => {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}
-          className="fixed inset-0 z-[100] flex items-end md:items-center justify-center p-0 md:p-6 bg-background/80 backdrop-blur-md"
+          className="fixed inset-0 z-[100] flex items-end md:items-center justify-center p-0 md:p-6 bg-background/60 backdrop-blur-md"
           onClick={handleClose}
           role="dialog"
           aria-modal="true"
@@ -67,11 +67,11 @@ export const CaseStudyModal = ({ project, onClose }: Props) => {
             exit={{ scale: 0.98, opacity: 0 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full md:max-w-4xl max-h-[92vh] overflow-y-auto bg-card border border-border shadow-soft"
+            className="glass-modal relative w-full md:max-w-4xl max-h-[92vh] overflow-y-auto border border-border md:rounded-2xl shadow-soft"
           >
             <PixelDissolve isExiting={isAnimatingOut} duration={0.8} />
 
-            <div className="sticky top-0 z-20 flex items-center justify-between px-6 md:px-10 py-5 bg-card/95 backdrop-blur border-b border-border">
+            <div className="glass-modal-header sticky top-0 z-20 flex items-center justify-between px-6 md:px-10 py-5 border-b border-border">
               <span className="font-mono text-xs text-primary">{project.year}</span>
               <button
                 ref={closeButtonRef}

@@ -123,7 +123,7 @@ export const SettingsControl = () => {
         onClick={() => setOpen((o) => !o)}
         aria-label="Open display settings"
         aria-expanded={open}
-        className="w-12 h-12 rounded-full bg-card border border-border flex items-center justify-center shadow-soft hover:border-primary/60 hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        className="w-12 h-12 rounded-full glass-panel flex items-center justify-center shadow-soft hover:border-primary/60 hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
         <Settings2 className="w-5 h-5" />
       </button>

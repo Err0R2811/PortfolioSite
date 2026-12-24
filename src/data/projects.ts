@@ -17,7 +17,7 @@ export type Project = {
   metrics: { label: string; value: string }[];
 };
 
-export type Domain = "AI" | "SaaS" | "E-commerce" | "Analytics" | "Full-stack" | "Tools" | "Client";
+export type Domain = "AI" | "SaaS" | "E-commerce" | "Analytics" | "Full-stack" | "Client";
 export type StackTag = "Supabase" | "ML" | "Payments" | "Next.js" | "Python";
 
 export const projects: Project[] = [
@@ -207,35 +207,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "luhns-algo",
-    year: "2025",
-    title: "Luhn's Algorithm",
-    role: "Card Validation Tool",
-    problem:
-      "Validating credit/debit card numbers manually is error-prone and tedious for testing and learning purposes.",
-    solution:
-      "A Streamlit web app implementing Luhn's algorithm to instantly validate card numbers with visual step-by-step breakdown.",
-    impact: "Clean utility demonstrating algorithm implementation skills and Streamlit proficiency.",
-    stack: ["Python", "Streamlit"],
-    systems: [
-      "Luhn's algorithm with step-by-step visualization",
-      "Real-time validation feedback",
-      "Card type detection (Visa, Mastercard, etc.)",
-      "Clean UI with educational breakdown",
-    ],
-    architecture: "Streamlit app · Luhn checksum · card pattern matching · visual result display",
-    github: "https://github.com/Err0R2811/Luhns-Algo",
-    image: "/projects/luhns.png",
-    domains: ["Tools"],
-    stackTags: ["Python"],
-    metrics: [
-      { label: "Stars", value: "1+" },
-      { label: "Language", value: "Python" },
-      { label: "Surface", value: "Streamlit" },
-      { label: "Algorithm", value: "Luhn's" },
-    ],
-  },
-  {
     id: "rathod-co",
     year: "2026",
     title: "Rathod & Co.",
@@ -326,5 +297,5 @@ export const projects: Project[] = [
   },
 ];
 
-export const allDomains: Domain[] = ["AI", "SaaS", "E-commerce", "Analytics", "Full-stack", "Tools", "Client"];
+export const allDomains: Domain[] = ["AI", "SaaS", "E-commerce", "Analytics", "Full-stack", "Client"];
 export const allStackTags: StackTag[] = ["Supabase", "ML", "Payments", "Next.js", "Python"];

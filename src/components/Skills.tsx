@@ -121,7 +121,7 @@ export const Skills = () => {
               <ul className="flex flex-wrap gap-2.5">
                 {g.items.map((it) => (
                   <li key={it} className="skill-chip">
-                    <span className="inline-block px-4 py-2 border border-border rounded-lg bg-card/80 backdrop-blur-sm text-foreground text-sm md:text-[15px] transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/50 hover:bg-primary/10 hover:text-primary cursor-default shadow-sm">
+                    <span className="glass-chip inline-block px-4 py-2 border border-border rounded-lg text-foreground text-sm md:text-[15px] transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/50 hover:bg-primary/10 hover:text-primary cursor-default shadow-sm">
                       {it}
                     </span>
                   </li>
@@ -138,7 +138,7 @@ export const Skills = () => {
           <ul className="flex flex-wrap gap-2.5">
             {certs.map((c) => (
               <li key={c} className="skill-chip">
-                <span className="inline-block px-4 py-2 border border-border rounded-lg bg-card/80 backdrop-blur-sm text-foreground text-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/50 hover:bg-primary/10 hover:text-primary cursor-default shadow-sm">
+                <span className="glass-chip inline-block px-4 py-2 border border-border rounded-lg text-foreground text-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/50 hover:bg-primary/10 hover:text-primary cursor-default shadow-sm">
                   {c}
                 </span>
               </li>

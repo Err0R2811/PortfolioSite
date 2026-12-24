@@ -129,7 +129,7 @@ export const Contact = () => {
         <BorderGlow
           edgeSensitivity={30}
           glowColor={isLight ? "0 92% 42%" : "118 100% 50%"}
-          backgroundColor={isLight ? "hsl(var(--card))" : "hsl(var(--background))"}
+          backgroundColor={isLight ? "rgba(255, 255, 255, 0.42)" : "hsl(var(--background))"}
           borderRadius={16}
           glowRadius={30}
           glowIntensity={0.8}

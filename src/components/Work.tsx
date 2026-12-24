@@ -1,11 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { gsap, ScrollTrigger, useGSAP, EASE_OUT_QUART } from "@/lib/gsap";
 import { usePrefs } from "@/context/PrefsContext";
 import { SectionHeader } from "./SectionHeader";
 import { CaseStudyModal } from "./CaseStudyModal";
 import { projects, allDomains, allStackTags, Project, Domain, StackTag } from "@/data/projects";
+
+const FEATURED_IDS = ["pathly", "rathod-co", "acadence"];
+const REVEAL_EASE = [0.22, 1, 0.36, 1] as const;
 
 const FilterChip = ({
   active,
@@ -32,12 +35,94 @@ const FilterChip = ({
   </button>
 );
 
+const ProjectCard = ({
+  p,
+  isActive,
+  onSelect,
+}: {
+  p: Project;
+  isActive: boolean;
+  onSelect: (project: Project) => void;
+}) => (
+  <motion.button
+    whileHover="hover"
+    onClick={() => onSelect(p)}
+    aria-label={`Open ${p.title} details`}
+    className="dialog-card w-full text-left grid md:grid-cols-12 gap-6 p-5 md:p-8 relative cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+  >
+    <div className="md:col-span-2 font-mono text-xs text-muted-foreground flex flex-col gap-4 md:gap-5">
+      <span className="inline-flex items-center gap-2 text-primary/90 font-medium">
+        {p.year}
+      </span>
+      {p.image && (
+        <motion.div
+          variants={{ hover: { scale: 1.03, opacity: 1 } }}
+          initial={{ opacity: 0.96, scale: 1 }}
+          className="w-full aspect-[16/10] md:aspect-square border border-border overflow-hidden bg-muted/20 rounded-xl shadow-sm"
+        >
+          <img
+            src={p.image}
+            alt={`${p.title} project thumbnail`}
+            loading="lazy"
+            className={`w-full h-full object-cover object-top transition-transform duration-700 ${isActive ? "scale-[1.03]" : ""}`}
+          />
+        </motion.div>
+      )}
+    </div>
+
+    <div className="md:col-span-7 relative">
+      <h3 className="text-2xl md:text-4xl font-semibold tracking-tight flex items-center gap-3 text-foreground group-hover:text-primary transition-colors duration-300">
+        {p.title}
+        <motion.span
+          variants={{ hover: { x: 4, y: -4 } }}
+          transition={{ duration: 0.3 }}
+          className="inline-block text-primary/80 shrink-0"
+          aria-hidden
+        >
+          <ArrowUpRight className="w-6 h-6" />
+        </motion.span>
+      </h3>
+      <p className="font-mono text-xs text-primary mt-2 uppercase tracking-widest">{p.role}</p>
+      <p className="mt-4 text-sm md:text-[15px] text-foreground/90 leading-relaxed max-w-xl">
+        {p.solution}
+      </p>
+
+      <dl className="mt-6 flex flex-wrap gap-x-5 gap-y-2.5">
+        {p.metrics.map((m) => (
+          <div key={m.label} className="flex items-baseline gap-2">
+            <dt className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+              {m.label}
+            </dt>
+            <dd className="font-mono text-[11px] text-foreground px-2 py-0.5 border border-border rounded-md bg-muted/40">
+              {m.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div className="md:col-span-3 md:pl-6 md:border-l border-border/70 flex flex-wrap md:flex-col gap-2 items-start justify-start md:justify-center">
+      {p.domains.map((d) => (
+        <span
+          key={d}
+          className="font-mono text-[10px] px-2.5 py-1 border border-border text-muted-foreground group-hover:border-primary/45 group-hover:text-primary transition-colors rounded-full bg-muted/35"
+        >
+          {d}
+        </span>
+      ))}
+    </div>
+  </motion.button>
+);
+
 export const Work = () => {
   const [domain, setDomain] = useState<Domain | "All">("All");
   const [stackTag, setStackTag] = useState<StackTag | "All">("All");
   const [active, setActive] = useState<Project | null>(null);
+  const [showAll, setShowAll] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const { reducedMotion } = usePrefs();
+
+  const isFiltering = domain !== "All" || stackTag !== "All";
 
   const filtered = useMemo(
     () =>
@@ -50,6 +135,30 @@ export const Work = () => {
         .sort((a, b) => Number(b.year) - Number(a.year)),
     [domain, stackTag]
   );
+
+  // When unfiltered, show Pathly, Rathod & Co., and Acadence first, and tuck the rest behind "More"
+  const featuredProjects = useMemo(
+    () =>
+      FEATURED_IDS.map((id) => projects.find((p) => p.id === id)).filter(
+        (p): p is Project => Boolean(p)
+      ),
+    []
+  );
+
+  const hiddenProjects = useMemo(
+    () =>
+      projects
+        .filter((p) => !FEATURED_IDS.includes(p.id))
+        .sort((a, b) => Number(b.year) - Number(a.year)),
+    []
+  );
+
+  const primaryList = isFiltering ? filtered : featuredProjects;
+  const visibleCount = isFiltering
+    ? filtered.length
+    : showAll
+      ? featuredProjects.length + hiddenProjects.length
+      : featuredProjects.length;
 
   useGSAP(
     () => {
@@ -92,11 +201,15 @@ export const Work = () => {
     { scope: sectionRef, dependencies: [reducedMotion, domain, stackTag], revertOnUpdate: true }
   );
 
-  // Recalculate downstream ScrollTrigger positions when project count changes
+  // Recalculate downstream ScrollTrigger positions when project count or expansion changes
   useEffect(() => {
-    const id = requestAnimationFrame(() => ScrollTrigger.refresh());
-    return () => cancelAnimationFrame(id);
-  }, [filtered.length]);
+    const rafId = requestAnimationFrame(() => ScrollTrigger.refresh());
+    const timerId = window.setTimeout(() => ScrollTrigger.refresh(), 700);
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.clearTimeout(timerId);
+    };
+  }, [filtered.length, showAll]);
 
   return (
     <section
@@ -164,89 +277,124 @@ export const Work = () => {
           ))}
         </div>
         <p className="font-mono text-[10px] text-muted-foreground/80" aria-live="polite">
-          {filtered.length} of {projects.length} projects
+          {visibleCount} of {projects.length} projects
         </p>
       </div>
 
+      {/* Primary displayed projects */}
       <ul className="space-y-5" role="list">
-        {filtered.map((p) => (
+        {primaryList.map((p) => (
           <li key={p.id} className="work-row">
-            <motion.button
-              whileHover="hover"
-              onClick={() => setActive(p)}
-              aria-label={`Open ${p.title} details`}
-              className="dialog-card w-full text-left grid md:grid-cols-12 gap-6 p-5 md:p-8 relative cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              <div className="md:col-span-2 font-mono text-xs text-muted-foreground flex flex-col gap-4 md:gap-5">
-                <span className="inline-flex items-center gap-2 text-primary/90 font-medium">
-                  {p.year}
-                </span>
-                {p.image && (
-                  <motion.div
-                    variants={{ hover: { scale: 1.03, opacity: 1 } }}
-                    initial={{ opacity: 0.96, scale: 1 }}
-                    className="w-full aspect-[16/10] md:aspect-square border border-border overflow-hidden bg-muted/20 rounded-xl shadow-sm"
-                  >
-                    <img
-                      src={p.image}
-                      alt={`${p.title} project thumbnail`}
-                      loading="lazy"
-                      className={`w-full h-full object-cover object-top transition-transform duration-700 ${active?.id === p.id ? "scale-[1.03]" : ""}`}
-                    />
-                  </motion.div>
-                )}
-              </div>
-
-              <div className="md:col-span-7 relative">
-                <h3 className="text-2xl md:text-4xl font-semibold tracking-tight flex items-center gap-3 text-foreground group-hover:text-primary transition-colors duration-300">
-                  {p.title}
-                  <motion.span
-                    variants={{ hover: { x: 4, y: -4 } }}
-                    transition={{ duration: 0.3 }}
-                    className="inline-block text-primary/80 shrink-0"
-                    aria-hidden
-                  >
-                    <ArrowUpRight className="w-6 h-6" />
-                  </motion.span>
-                </h3>
-                <p className="font-mono text-xs text-primary mt-2 uppercase tracking-widest">{p.role}</p>
-                <p className="mt-4 text-sm md:text-[15px] text-foreground/90 leading-relaxed max-w-xl">
-                  {p.solution}
-                </p>
-
-                <dl className="mt-6 flex flex-wrap gap-x-5 gap-y-2.5">
-                  {p.metrics.map((m) => (
-                    <div key={m.label} className="flex items-baseline gap-2">
-                      <dt className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                        {m.label}
-                      </dt>
-                      <dd className="font-mono text-[11px] text-foreground px-2 py-0.5 border border-border rounded-md bg-muted/40">
-                        {m.value}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-
-              <div className="md:col-span-3 md:pl-6 md:border-l border-border/70 flex flex-wrap md:flex-col gap-2 items-start justify-start md:justify-center">
-                {p.domains.map((d) => (
-                  <span
-                    key={d}
-                    className="font-mono text-[10px] px-2.5 py-1 border border-border text-muted-foreground group-hover:border-primary/45 group-hover:text-primary transition-colors rounded-full bg-muted/35"
-                  >
-                    {d}
-                  </span>
-                ))}
-              </div>
-            </motion.button>
+            <ProjectCard p={p} isActive={active?.id === p.id} onSelect={setActive} />
           </li>
         ))}
-        {filtered.length === 0 && (
+        {isFiltering && filtered.length === 0 && (
           <li className="dialog-card py-16 text-center font-mono text-sm text-muted-foreground">
             No projects match these filters.
           </li>
         )}
       </ul>
+
+      {/* Smoothly animated hidden projects behind "More" */}
+      {!isFiltering && hiddenProjects.length > 0 && (
+        <>
+          <AnimatePresence initial={false}>
+            {showAll && (
+              <motion.div
+                key="more-projects"
+                id="more-projects-list"
+                initial={reducedMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+                animate={
+                  reducedMotion
+                    ? { opacity: 1 }
+                    : {
+                        opacity: 1,
+                        height: "auto",
+                        transition: {
+                          height: { duration: 0.75, ease: REVEAL_EASE },
+                          opacity: { duration: 0.55, ease: "easeOut" },
+                        },
+                      }
+                }
+                exit={
+                  reducedMotion
+                    ? { opacity: 0 }
+                    : {
+                        opacity: 0,
+                        height: 0,
+                        transition: {
+                          height: { duration: 0.55, ease: REVEAL_EASE },
+                          opacity: { duration: 0.3, ease: "easeIn" },
+                        },
+                      }
+                }
+                onAnimationComplete={() => ScrollTrigger.refresh()}
+                className="overflow-hidden"
+              >
+                <ul className="space-y-5 pt-5" role="list">
+                  {hiddenProjects.map((p, idx) => (
+                    <motion.li
+                      key={p.id}
+                      initial={
+                        reducedMotion
+                          ? { opacity: 0 }
+                          : { opacity: 0, y: 28, scale: 0.985 }
+                      }
+                      animate={{
+                        opacity: 1,
+                        y: 0,
+                        scale: 1,
+                        transition: {
+                          duration: reducedMotion ? 0.2 : 0.72,
+                          delay: reducedMotion ? 0 : 0.1 + idx * 0.12,
+                          ease: REVEAL_EASE,
+                        },
+                      }}
+                      exit={{
+                        opacity: 0,
+                        y: reducedMotion ? 0 : -12,
+                        transition: {
+                          duration: reducedMotion ? 0.15 : 0.25,
+                          delay: reducedMotion
+                            ? 0
+                            : (hiddenProjects.length - 1 - idx) * 0.04,
+                          ease: "easeIn",
+                        },
+                      }}
+                    >
+                      <ProjectCard p={p} isActive={active?.id === p.id} onSelect={setActive} />
+                    </motion.li>
+                  ))}
+                </ul>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          <div className="mt-10 flex justify-center">
+            <motion.button
+              type="button"
+              onClick={() => setShowAll((prev) => !prev)}
+              aria-expanded={showAll}
+              aria-controls="more-projects-list"
+              whileHover={reducedMotion ? undefined : { scale: 1.03, y: -1 }}
+              whileTap={reducedMotion ? undefined : { scale: 0.97 }}
+              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#dc2626] hover:bg-[#b91c1c] text-white font-mono font-semibold text-xs tracking-wide shadow-[0_10px_30px_-8px_rgba(220,38,38,0.6)] hover:shadow-[0_14px_38px_-6px_rgba(220,38,38,0.75)] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#dc2626] focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              <span>
+                {showAll ? "Show less" : `More projects (${hiddenProjects.length})`}
+              </span>
+              <motion.span
+                animate={{ rotate: showAll ? 180 : 0 }}
+                transition={{ duration: 0.4, ease: REVEAL_EASE }}
+                className="inline-flex items-center"
+                aria-hidden="true"
+              >
+                <ChevronDown className="w-4 h-4 stroke-[2.25]" />
+              </motion.span>
+            </motion.button>
+          </div>
+        </>
+      )}
 
       <CaseStudyModal project={active} onClose={() => setActive(null)} />
     </section>

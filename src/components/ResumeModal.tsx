@@ -62,7 +62,7 @@ export const ResumeModal = ({ open, onClose }: Props) => {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.22 }}
-          className="fixed inset-0 z-[200] flex items-center justify-center p-3 md:p-6 bg-background/80 backdrop-blur-md"
+          className="fixed inset-0 z-[200] flex items-center justify-center p-3 md:p-6 bg-background/60 backdrop-blur-md"
           onClick={onClose}
           role="dialog"
           aria-modal="true"
@@ -74,12 +74,12 @@ export const ResumeModal = ({ open, onClose }: Props) => {
             exit={{ scale: 0.96, opacity: 0, y: 10 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className={`relative w-full max-w-3xl flex flex-col bg-card border border-border rounded-2xl shadow-2xl overflow-hidden ${
+            className={`glass-modal relative w-full max-w-3xl flex flex-col border border-border rounded-2xl shadow-2xl overflow-hidden ${
               tab === "pdf" ? "h-[90vh]" : "max-h-[88vh]"
             }`}
           >
             {/* Header toolbar */}
-            <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 px-5 md:px-7 py-4 bg-card/95 backdrop-blur border-b border-border shrink-0">
+            <div className="glass-modal-header sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 px-5 md:px-7 py-4 border-b border-border shrink-0">
               <div className="flex items-center gap-3">
                 <span
                   id="resume-modal-title"

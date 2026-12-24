@@ -177,9 +177,18 @@ html.light main [class*="text-muted-foreground"] {
 }
 
 .light .glass-panel {
-  background: rgba(255, 255, 255, 0.88);
-  border-color: hsl(var(--glass-border) / 0.9);
-  box-shadow: 0 1px 0 rgba(220, 38, 38, 0.06);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0.36) 100%
+  );
+  backdrop-filter: blur(20px) saturate(175%);
+  -webkit-backdrop-filter: blur(20px) saturate(175%);
+  border-color: rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
+    0 8px 30px -12px rgba(214, 0, 18, 0.14),
+    0 1px 0 0 rgba(214, 0, 18, 0.12);
 }
 
 .light .film-grain {
@@ -187,9 +196,18 @@ html.light main [class*="text-muted-foreground"] {
 }
 
 .light .border-glow-card {
-  border-color: hsl(var(--border));
-  background: var(--card-bg, #ffffff);
-  box-shadow: 0 20px 50px -28px rgba(220, 38, 38, 0.18);
+  border-color: rgba(214, 0, 18, 0.22);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(255, 255, 255, 0.32) 100%
+  );
+  backdrop-filter: blur(20px) saturate(175%);
+  -webkit-backdrop-filter: blur(20px) saturate(175%);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.92),
+    inset 1px 0 0 0 rgba(255, 255, 255, 0.55),
+    0 20px 50px -24px rgba(214, 0, 18, 0.24);
 }
 
 .light main {
@@ -309,11 +327,19 @@ html.light main [class*="text-muted-foreground"] {
 }
 
 .light .dialog-card {
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(214, 0, 18, 0.24);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0.32) 100%
+  );
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(214, 0, 18, 0.22);
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.98),
-    0 10px 30px -18px rgba(214, 0, 18, 0.2);
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.92),
+    inset 1px 0 0 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 0 rgba(214, 0, 18, 0.06),
+    0 12px 32px -18px rgba(214, 0, 18, 0.22);
 }
 
 .light .dialog-card::before {
@@ -321,19 +347,95 @@ html.light main [class*="text-muted-foreground"] {
   background: linear-gradient(
     90deg,
     transparent,
-    #99000d,
+    rgba(255, 255, 255, 0.9),
     #e60012,
-    #99000d,
+    rgba(255, 255, 255, 0.9),
     transparent
   );
 }
 
 .light .dialog-card:hover {
-  background: rgba(255, 255, 255, 0.99);
-  border-color: rgba(214, 0, 18, 0.72);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.48) 100%
+  );
+  border-color: rgba(214, 0, 18, 0.58);
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 1),
-    0 20px 44px -16px rgba(214, 0, 18, 0.32);
+    inset 1px 0 0 0 rgba(255, 255, 255, 0.75),
+    0 22px 46px -16px rgba(214, 0, 18, 0.3);
+}
+
+.light .dialog-card-icon {
+  background: rgba(255, 255, 255, 0.52);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: rgba(214, 0, 18, 0.22);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+}
+
+/* Frosted glass modals & skill chips */
+.glass-modal {
+  background: hsl(var(--card) / 0.92);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+}
+
+.glass-modal-header {
+  background: hsl(var(--card) / 0.82);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+
+.light .glass-modal {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(255, 255, 255, 0.64) 100%
+  );
+  border-color: rgba(214, 0, 18, 0.24);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
+    0 28px 70px -20px rgba(214, 0, 18, 0.24);
+}
+
+.light .glass-modal-header {
+  background: rgba(255, 255, 255, 0.55);
+  border-bottom-color: rgba(214, 0, 18, 0.16);
+}
+
+.glass-chip {
+  background: hsl(var(--card) / 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.light .glass-chip {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.64) 0%,
+    rgba(255, 255, 255, 0.34) 100%
+  );
+  backdrop-filter: blur(14px) saturate(175%);
+  -webkit-backdrop-filter: blur(14px) saturate(175%);
+  border-color: rgba(214, 0, 18, 0.2);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
+    0 6px 18px -12px rgba(214, 0, 18, 0.18);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .light .glass-panel,
+  .light .dialog-card,
+  .light .border-glow-card,
+  .light .glass-modal,
+  .light .glass-modal-header,
+  .light .glass-chip {
+    background: #ffffff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }
 
 .dialog-card-icon {
