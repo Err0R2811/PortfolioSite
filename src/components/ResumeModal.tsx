@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { CSSProperties, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Download, FileText, LayoutList } from "lucide-react";
@@ -141,11 +141,20 @@ export const ResumeModal = ({ open, onClose }: Props) => {
               <div className="overflow-y-auto p-6 md:p-8 space-y-6 text-sm">
                 {/* Identity header */}
                 <div className="flex flex-col items-center text-center border-b border-border pb-6">
-                  <img
-                    src="/images/profile.jpeg"
-                    alt="Amit Virpara"
-                    className="w-20 h-20 rounded-xl object-cover object-[center_18%] border border-primary/35 shadow-glow mb-3"
-                  />
+                  <div
+                    className="relative w-20 h-20 rounded-full mb-3 select-none"
+                    onContextMenu={(e) => e.preventDefault()}
+                    onDragStart={(e) => e.preventDefault()}
+                  >
+                    <img
+                      src="/images/profile.jpeg"
+                      alt="Amit Virpara"
+                      draggable={false}
+                      className="w-full h-full rounded-full object-cover object-[center_18%] border border-primary/35 shadow-glow pointer-events-none select-none"
+                      style={{ WebkitTouchCallout: "none", WebkitUserDrag: "none" } as CSSProperties}
+                    />
+                    <div className="absolute inset-0 rounded-full" aria-hidden="true" />
+                  </div>
                   <h3 className="text-2xl font-semibold tracking-tight">Amit Virpara</h3>
                   <p className="text-muted-foreground mt-1">
                     Software &amp; AI Developer · Vadodara, Gujarat, IN

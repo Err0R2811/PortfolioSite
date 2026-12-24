@@ -230,10 +230,10 @@ html.light main [class*="text-muted-foreground"] {
   background: hsl(var(--foreground));
 }
 
-/* Double-bezel hero photo enclosure (matching P-Portfolio site) */
+/* Circular double-bezel hero photo enclosure (matching P-Portfolio site) */
 .bezel-shell {
   padding: 6px;
-  border-radius: 1.125rem;
+  border-radius: 9999px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid hsl(var(--primary) / 0.25);
   box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.9), 0 0 28px -12px hsl(var(--primary) / 0.25);

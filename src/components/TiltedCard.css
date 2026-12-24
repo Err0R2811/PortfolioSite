@@ -37,11 +37,28 @@
   left: 0;
   object-fit: cover;
   object-position: center 18%;
-  border-radius: calc(1.125rem - 6px);
+  border-radius: 9999px;
   will-change: transform;
   transform: translateZ(0);
   filter: none;
   transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  pointer-events: none;
+}
+
+.tilted-card-shield {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: 9999px;
+  background: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
 }
 
 .tilted-card-figure:hover .tilted-card-img {
