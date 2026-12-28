@@ -134,7 +134,7 @@ export const Hero = () => {
         <p className="hero-bio light-glass-box text-base md:text-xl text-muted-foreground leading-relaxed max-w-xl">
           <span className="text-foreground font-semibold">Amit Virpara</span>, software &amp; AI developer focused on data systems,
           full-stack platforms, and the boring infrastructure that makes
-          intelligent products feel inevitable.
+          intelligent products feel inevitable. Available for freelance projects and full-time roles.
         </p>
       </div>
 
