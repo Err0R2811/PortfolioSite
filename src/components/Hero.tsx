@@ -103,7 +103,7 @@ export const Hero = () => {
       className="relative min-h-[100dvh] flex flex-col justify-center px-6 md:px-10 max-w-6xl mx-auto pt-20 pb-16 md:pt-24 md:pb-20"
     >
       <div className="hero-parallax-headline max-w-5xl">
-        <div id="hero-heading" className="hero-heading">
+        <div id="hero-heading" className="hero-heading light-glass-box w-fit max-w-full">
           <GradientText
             colors={
               isLight
@@ -131,14 +131,14 @@ export const Hero = () => {
             className="w-full h-full"
           />
         </div>
-        <p className="hero-bio text-base md:text-xl text-muted-foreground leading-relaxed max-w-xl">
+        <p className="hero-bio light-glass-box text-base md:text-xl text-muted-foreground leading-relaxed max-w-xl">
           <span className="text-foreground font-semibold">Amit Virpara</span>, software &amp; AI developer focused on data systems,
           full-stack platforms, and the boring infrastructure that makes
           intelligent products feel inevitable.
         </p>
       </div>
 
-      <div className="mt-9 md:mt-14 flex flex-wrap items-center gap-5 md:gap-6">
+      <div className="light-glass-pill mt-9 md:mt-14 inline-flex flex-wrap items-center gap-5 md:gap-6 w-fit">
         <a
           href="#work"
           className="hero-cta group inline-flex items-center gap-2 text-sm font-mono text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background rounded"
@@ -161,7 +161,7 @@ export const Hero = () => {
         </a>
       </div>
 
-      <div className="hero-coords absolute bottom-8 left-6 md:left-10 font-mono text-[10px] text-muted-foreground/70 tracking-widest">
+      <div className="hero-coords light-glass-pill absolute bottom-6 md:bottom-8 left-6 md:left-10 font-mono text-[10px] text-muted-foreground/70 tracking-widest">
         VADODARA · IN · 22.31°N 73.18°E
       </div>
     </section>

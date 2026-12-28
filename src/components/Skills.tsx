@@ -110,7 +110,7 @@ export const Skills = () => {
         <div className="space-y-10">
           {groups.map((g) => (
             <div key={g.label}>
-              <div className="skill-group-head flex items-baseline justify-between mb-4 pb-3 border-b border-border">
+              <div className="skill-group-head light-glass-pill flex items-baseline justify-between mb-4 pb-3 border-b border-border">
                 <span className="font-mono text-xs text-muted-foreground tracking-widest uppercase">
                   {g.label}
                 </span>
@@ -132,7 +132,7 @@ export const Skills = () => {
         </div>
 
         <div className="md:pl-10 md:border-l border-border">
-          <div className="skill-group-head font-mono text-xs text-muted-foreground tracking-widest uppercase mb-6">
+          <div className="skill-group-head light-glass-pill inline-block font-mono text-xs text-muted-foreground tracking-widest uppercase mb-6">
             Certifications
           </div>
           <ul className="flex flex-wrap gap-2.5">

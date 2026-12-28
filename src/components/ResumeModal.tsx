@@ -160,7 +160,7 @@ export const ResumeModal = ({ open, onClose }: Props) => {
                     Software &amp; AI Developer · Vadodara, Gujarat, IN
                   </p>
                   <p className="font-mono text-xs text-muted-foreground mt-2">
-                    +91 63539 30421 · amitvirpara@outlook.com
+                    amitvirpara@outlook.com
                   </p>
                 </div>
 

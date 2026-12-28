@@ -32,7 +32,7 @@ const Index = () => {
         <Contact />
       </main>
       <footer
-        className="px-6 md:px-10 max-w-6xl mx-auto py-8 border-t border-border flex flex-col md:flex-row justify-between gap-4 font-mono text-[11px] text-muted-foreground"
+        className="light-glass-box mx-4 md:mx-auto my-6 px-6 md:px-10 max-w-6xl py-6 md:py-8 border-t border-border flex flex-col md:flex-row justify-between gap-4 font-mono text-[11px] text-muted-foreground"
         role="contentinfo"
       >
         <span>© {new Date().getFullYear()} Amit Virpara. Built quietly.</span>
