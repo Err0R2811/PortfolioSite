@@ -425,6 +425,29 @@ html.light main [class*="text-muted-foreground"] {
     0 6px 18px -12px rgba(214, 0, 18, 0.18);
 }
 
+/* Light-mode frosted white glass card for hero bio on both desktop and mobile */
+.light .light-glass-box-always {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.56) 100%
+  );
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(214, 0, 18, 0.16);
+  border-radius: 1rem;
+  padding: 1.15rem 1.25rem;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
+    0 10px 28px -16px rgba(214, 0, 18, 0.18);
+}
+
+@media (min-width: 768px) {
+  .light .light-glass-box-always {
+    padding: 1.4rem 1.65rem;
+  }
+}
+
 /* Light-mode-only frosted white glass surfaces for bare text on mobile view */
 @media (max-width: 767px) {
   .light .light-glass-box {
@@ -466,7 +489,8 @@ html.light main [class*="text-muted-foreground"] {
   .light .border-glow-card,
   .light .glass-modal,
   .light .glass-modal-header,
-  .light .glass-chip {
+  .light .glass-chip,
+  .light .light-glass-box-always {
     background: #ffffff;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
