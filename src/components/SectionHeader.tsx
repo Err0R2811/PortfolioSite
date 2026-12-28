@@ -70,8 +70,8 @@ export const SectionHeader = ({ index, title, subtitle }: Props) => {
   );
 
   return (
-    <div ref={rootRef} className="light-glass-box w-fit max-w-full mb-12 md:mb-16">
-      <div className="flex items-center gap-4 mb-5">
+    <div ref={rootRef} className="mb-16 md:mb-24">
+      <div className="flex items-center gap-4 mb-6">
         <span className="sh-index font-mono text-xs text-primary">{index}</span>
         <span className="sh-line h-px flex-1 bg-border max-w-[120px]" />
       </div>

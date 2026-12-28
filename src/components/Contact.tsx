@@ -91,23 +91,21 @@ export const Contact = () => {
       aria-labelledby="contact-heading"
       className="px-6 md:px-10 max-w-6xl mx-auto py-32 md:py-40"
     >
-      <div className="light-glass-box w-fit max-w-4xl">
-        <div className="flex items-center gap-4 mb-6 md:mb-8">
-          <span className="ct-index font-mono text-xs text-primary">04 · Contact</span>
-          <span className="ct-line h-px flex-1 bg-border max-w-[120px]" />
-        </div>
-
-        <h2
-          id="contact-heading"
-          className="ct-heading text-4xl md:text-7xl lg:text-8xl font-semibold tracking-tight leading-[1.06] text-gradient max-w-4xl pb-2"
-        >
-          Have a problem<br />worth solving?
-        </h2>
-
-        <p className="ct-sub mt-6 md:mt-8 max-w-lg text-muted-foreground leading-relaxed">
-          Open to consulting, contracting, and the occasional weird side project.
-        </p>
+      <div className="flex items-center gap-4 mb-8">
+        <span className="ct-index font-mono text-xs text-primary">04 · Contact</span>
+        <span className="ct-line h-px flex-1 bg-border max-w-[120px]" />
       </div>
+
+      <h2
+        id="contact-heading"
+        className="ct-heading text-4xl md:text-7xl lg:text-8xl font-semibold tracking-tight leading-[1.06] text-gradient max-w-4xl pb-2"
+      >
+        Have a problem<br />worth solving?
+      </h2>
+
+      <p className="ct-sub mt-8 max-w-lg text-muted-foreground leading-relaxed">
+        Open to consulting, contracting, and the occasional weird side project.
+      </p>
 
       <div className="ct-cta">
         <motion.a
