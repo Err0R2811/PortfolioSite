@@ -251,13 +251,13 @@ export const AmbientBackdrop: React.FC<AmbientBackdropProps> = ({
 
       // Soft ambient corner wash for depth
       const g1 = ctx.createRadialGradient(w * 0.85, h * 0.15, 0, w * 0.85, h * 0.15, Math.max(w, h) * 0.52);
-      g1.addColorStop(0, `rgba(${accent[0]}, ${accent[1]}, ${accent[2]}, ${isLight ? 0.12 : 0.075})`);
+      g1.addColorStop(0, `rgba(${accent[0]}, ${accent[1]}, ${accent[2]}, ${isLight ? 0.045 : 0.075})`);
       g1.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = g1;
       ctx.fillRect(0, 0, w, h);
 
       const g2 = ctx.createRadialGradient(w * 0.14, h * 0.86, 0, w * 0.14, h * 0.86, Math.max(w, h) * 0.48);
-      g2.addColorStop(0, `rgba(${accentSoft[0]}, ${accentSoft[1]}, ${accentSoft[2]}, ${isLight ? 0.1 : 0.065})`);
+      g2.addColorStop(0, `rgba(${accentSoft[0]}, ${accentSoft[1]}, ${accentSoft[2]}, ${isLight ? 0.04 : 0.065})`);
       g2.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = g2;
       ctx.fillRect(0, 0, w, h);
@@ -330,12 +330,12 @@ export const AmbientBackdrop: React.FC<AmbientBackdropProps> = ({
           const md = mouse.active ? Math.hypot(midX - mouse.x, midY - mouse.y) : 9999;
           const lit = Math.max(0, 1 - md / (repelR * 1.45));
 
-          const alpha = prox * ((isLight ? 0.44 : 0.19) + lit * (isLight ? 0.52 : 0.56));
+          const alpha = prox * ((isLight ? 0.16 : 0.19) + lit * (isLight ? 0.28 : 0.56));
           ctx.strokeStyle =
             lit > 0.12
               ? `rgba(${accent[0]}, ${accent[1]}, ${accent[2]}, ${alpha})`
               : `rgba(${accentSoft[0]}, ${accentSoft[1]}, ${accentSoft[2]}, ${alpha})`;
-          ctx.lineWidth = (isLight ? 1.35 : 0.7) + lit * (isLight ? 1.25 : 0.85);
+          ctx.lineWidth = (isLight ? 0.85 : 0.7) + lit * (isLight ? 0.7 : 0.85);
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
@@ -347,8 +347,8 @@ export const AmbientBackdrop: React.FC<AmbientBackdropProps> = ({
       for (const n of nodes) {
         const md = mouse.active ? Math.hypot(n.x - mouse.x, n.y - mouse.y) : 9999;
         const lit = Math.max(0, 1 - md / (repelR * 1.35));
-        const rad = n.r + (isLight ? 0.95 : 0) + lit * 1.55;
-        ctx.fillStyle = `rgba(${accent[0]}, ${accent[1]}, ${accent[2]}, ${(isLight ? 0.82 : 0.46) + lit * 0.48})`;
+        const rad = n.r + (isLight ? 0.15 : 0) + lit * (isLight ? 1.0 : 1.55);
+        ctx.fillStyle = `rgba(${accent[0]}, ${accent[1]}, ${accent[2]}, ${(isLight ? 0.26 : 0.46) + lit * (isLight ? 0.34 : 0.48)})`;
         ctx.beginPath();
         ctx.arc(n.x, n.y, rad, 0, Math.PI * 2);
         ctx.fill();
@@ -369,7 +369,7 @@ export const AmbientBackdrop: React.FC<AmbientBackdropProps> = ({
         const pulseR = 14 + (1 - fade) * 24;
         ctx.beginPath();
         ctx.arc(src.x, src.y, pulseR, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(${accent[0]}, ${accent[1]}, ${accent[2]}, ${fade * (isLight ? 0.5 : 0.6)})`;
+        ctx.strokeStyle = `rgba(${accent[0]}, ${accent[1]}, ${accent[2]}, ${fade * (isLight ? 0.28 : 0.6)})`;
         ctx.lineWidth = 1.4;
         ctx.stroke();
       }
@@ -389,7 +389,7 @@ export const AmbientBackdrop: React.FC<AmbientBackdropProps> = ({
         if (p.t >= 1) {
           // Soft arrival flash at reached junction
           const arrivalGlow = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, 14);
-          arrivalGlow.addColorStop(0, `rgba(${accent[0]}, ${accent[1]}, ${accent[2]}, ${isLight ? 0.48 : 0.65})`);
+          arrivalGlow.addColorStop(0, `rgba(${accent[0]}, ${accent[1]}, ${accent[2]}, ${isLight ? 0.22 : 0.65})`);
           arrivalGlow.addColorStop(1, `rgba(${accent[0]}, ${accent[1]}, ${accent[2]}, 0)`);
           ctx.fillStyle = arrivalGlow;
           ctx.beginPath();
@@ -431,8 +431,8 @@ export const AmbientBackdrop: React.FC<AmbientBackdropProps> = ({
           ctx.beginPath();
           ctx.moveTo(p.trail[k - 1].x, p.trail[k - 1].y);
           ctx.lineTo(p.trail[k].x, p.trail[k].y);
-          ctx.strokeStyle = `rgba(${accent[0]}, ${accent[1]}, ${accent[2]}, ${ratio * (isLight ? 0.68 : 0.78)})`;
-          ctx.lineWidth = (isLight ? 1.9 : 1.5) * ratio;
+          ctx.strokeStyle = `rgba(${accent[0]}, ${accent[1]}, ${accent[2]}, ${ratio * (isLight ? 0.34 : 0.78)})`;
+          ctx.lineWidth = (isLight ? 1.35 : 1.5) * ratio;
           ctx.lineCap = "round";
           ctx.stroke();
         }
@@ -440,15 +440,15 @@ export const AmbientBackdrop: React.FC<AmbientBackdropProps> = ({
         // Luminous particle head + halo
         const glowR = p.size * 4.2;
         const halo = ctx.createRadialGradient(px, py, 0, px, py, glowR);
-        halo.addColorStop(0, `rgba(${accent[0]}, ${accent[1]}, ${accent[2]}, ${isLight ? 0.88 : 0.96})`);
-        halo.addColorStop(0.4, `rgba(${accentSoft[0]}, ${accentSoft[1]}, ${accentSoft[2]}, ${isLight ? 0.3 : 0.38})`);
+        halo.addColorStop(0, `rgba(${accent[0]}, ${accent[1]}, ${accent[2]}, ${isLight ? 0.42 : 0.96})`);
+        halo.addColorStop(0.4, `rgba(${accentSoft[0]}, ${accentSoft[1]}, ${accentSoft[2]}, ${isLight ? 0.14 : 0.38})`);
         halo.addColorStop(1, `rgba(${accent[0]}, ${accent[1]}, ${accent[2]}, 0)`);
         ctx.fillStyle = halo;
         ctx.beginPath();
         ctx.arc(px, py, glowR, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = isLight ? "#991b1b" : "#ecffe8";
+        ctx.fillStyle = isLight ? "rgba(185, 28, 28, 0.52)" : "#ecffe8";
         ctx.beginPath();
         ctx.arc(px, py, p.size * 0.72, 0, Math.PI * 2);
         ctx.fill();
